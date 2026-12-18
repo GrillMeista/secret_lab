@@ -16,8 +16,8 @@ contact_email: default
 
 #Spawn settings
 use_crypto_rng: false
-team_respawn_queue: default
-late_join_time: 0
+team_respawn_queue: 40143140314404134013
+late_join_time: 45
 
 ## Player Info Range ##
 # This controls the default range that the player information text appears on clients.
@@ -31,7 +31,7 @@ player_info_range: 10
 # NOTE: Stamina is currently only utilized on humans.
 # 0 to disable, but this *will* cause weirdness with status effects
 # and other mechanics, so we recommend keeping it on!
-stamina_balance_use: 0.05
+stamina_balance_use: 0.035
 
 # The time (in seconds) that newly-spawned players can sprint
 # without consuming stamina. Used to reduce visual artifacts.
@@ -54,25 +54,25 @@ server_forced_class: -1
 map_seed: -1
 
 #Misc gameplay settings
-intercom_cooldown: 120
+intercom_cooldown: 60
 intercom_max_speech_time: 20
 auto_round_restart_time: 10
 friendly_fire: false
 friendly_fire_multiplier: 0.4
 warhead_tminus_start_duration: 90
 lock_gates_on_countdown: true
-isolate_zones_on_countdown: false
+isolate_zones_on_countdown: true
 open_doors_on_countdown: true
 keep_items_after_escaping: true
 disable_decontamination: false
 allow_disarmed_interaction: false
 914_mode: default
 sinkhole_slow_amount: 30
-sinkhole_spawn_chance: 0
+sinkhole_spawn_chance: 40
 disconnect_drop: true
 end_round_on_one_player: false
 cuffed_escapee_change_team: true
-pd_exit_count: 2
+pd_exit_count: 3
 
 #How many seconds someone is AFK sitting in their spawn location before they are kicked. Set to 0 or lower to disable. (Due to the 079 intro screen 079 has 13 extra seconds to be AFK.)
 afk_time: 90
@@ -87,7 +87,7 @@ spawn_protect_prevent_all: default
 spawn_protect_team: [1, 2]
 
 #Auto Event settings
-auto_warhead_start_minutes: 0
+auto_warhead_start_minutes: 22
 auto_warhead_lock: true
 auto_warhead_broadcast_enabled: true
 auto_warhead_broadcast_message: Alpha Warhead is being automatically detonated and cannot be cancelled.
@@ -132,7 +132,7 @@ connections_delay_time: 5
 enable_sync_command_binding: false
 ratelimit_kick: true
 same_account_joining: false
-enable_fast_round_restart: false
+enable_fast_round_restart: true
 fast_round_restart_delay: 3.2
 display_preauth_logs: true
 rejection_suppression_threshold: 60
