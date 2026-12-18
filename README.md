@@ -1,6 +1,6 @@
 # SCP: Secret Laboratory Dedicated Server (Docker)
 
-Docker Compose setup for an SCP: Secret Laboratory dedicated server (Steam app 996560) on the `public-beta` branch. Runs as non-root user, config is versioned in this repo.
+Docker Compose setup for an SCP: Secret Laboratory dedicated server (Steam app 996560) on the stable (`public`) or `public-beta` branch. Runs as non-root user, config is versioned in this repo.
 
 ## Requirements
 
@@ -42,7 +42,9 @@ docker compose restart scp
 
 Config key reference: <https://techwiki.scpslgame.com/books/server-guides/page/2-gameplay-config-setup> (predates 15.0, the beta's own generated config wins on differences).
 
-Other build args: `BETA` (branch, default `public-beta`), `UID`/`GID` (default 1000).
+Branch: stable `public` by default; set `BETA=public-beta` in `.env` for the beta, then run the update command. Both share `./config` and `server-config/`. Config keys can differ between versions; check the server log after switching.
+
+Other build args: `UID`/`GID` (default 1000).
 
 ## Data
 

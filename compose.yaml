@@ -2,7 +2,7 @@ services:
   scp:
     build:
       args:
-        BETA: public-beta
+        BETA: ${BETA:-public}
     restart: unless-stopped
     init: true
     logging:

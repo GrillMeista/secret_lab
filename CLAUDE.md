@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Docker setup for an SCP: Secret Laboratory dedicated server (Steam app 996560) on the `public-beta` branch. No application code, no tests, no linter. Everything runs via Docker Compose.
+Docker setup for an SCP: Secret Laboratory dedicated server (Steam app 996560) on the stable (`public`) or `public-beta` branch (`BETA` in `.env`, default `public`). No application code, no tests, no linter. Everything runs via Docker Compose.
 
 ## Commands
 

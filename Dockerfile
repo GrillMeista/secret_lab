@@ -1,6 +1,6 @@
 FROM steamcmd/steamcmd:debian AS builder
 
-ARG BETA=public-beta
+ARG BETA=public
 
 WORKDIR /scp
 
