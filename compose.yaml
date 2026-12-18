@@ -1,0 +1,17 @@
+services:
+  scp:
+    build:
+      dockerfile: Dockerfile
+      args:
+        BETA: public-beta
+    ports:
+      - "7777:7777/udp"
+    environment:
+      OWNER_STEAMID: ${OWNER_STEAMID:?OWNER_STEAMID not set}
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./config:/home/scp/.config
+      - ./logs/localadmin:/home/scp/.config/SCP Secret Laboratory/LocalAdminLogs
+      - ./logs/rounds:/home/scp/.config/SCP Secret Laboratory/ServerLogs
+      - ./server-config:/server-config:ro

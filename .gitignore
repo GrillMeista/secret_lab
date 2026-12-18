@@ -1,0 +1,5 @@
+config/
+.idea/
+log
+logs/
+.env
