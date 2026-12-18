@@ -1,9 +1,12 @@
 services:
   scp:
     build:
-      dockerfile: Dockerfile
       args:
         BETA: public-beta
+    restart: unless-stopped
+    init: true
+    logging:
+      driver: local
     ports:
       - "7777:7777/udp"
     environment:
@@ -12,6 +15,4 @@ services:
     tty: true
     volumes:
       - ./config:/home/scp/.config
-      - ./logs/localadmin:/home/scp/.config/SCP Secret Laboratory/LocalAdminLogs
-      - ./logs/rounds:/home/scp/.config/SCP Secret Laboratory/ServerLogs
       - ./server-config:/server-config:ro

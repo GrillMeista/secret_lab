@@ -9,10 +9,9 @@ Docker setup for an SCP: Secret Laboratory dedicated server (Steam app 996560) o
 ## Commands
 
 ```sh
-docker compose build                 # steamcmd stage is cached; only rebuilds the runtime stage unless BETA changes
-docker compose up -d
+docker compose build --pull --no-cache && docker compose up -d   # build AND game update; plain `build` reuses the cached steamcmd layer = old game build
 docker compose logs -f scp
-docker attach secret_lab-scp-1       # LocalAdmin console (e.g. `buildinfo`); detach with Ctrl+P, Ctrl+Q
+docker compose attach scp            # LocalAdmin console (e.g. `buildinfo`); detach with Ctrl+P, Ctrl+Q
 docker compose config -q             # validate compose.yaml
 ```
 
@@ -20,10 +19,10 @@ docker compose config -q             # validate compose.yaml
 
 ## Architecture
 
-- **Dockerfile**: Stage 1 (`steamcmd/steamcmd:debian`) installs the server with `-beta ${BETA}` (optional `BETA_PASSWORD`). steamcmd always fetches the newest build of that branch; there is no way to pin a build date. Stage 2 (`debian:bookworm-slim`, needs glibc ≥ 2.29, which is why `mono` didn't work) runs as user `scp` (UID/GID 1000, build args `UID`/`GID`).
+- **Dockerfile**: Stage 1 (`steamcmd/steamcmd:debian`) installs the server with `-beta ${BETA}`. steamcmd always fetches the newest build of that branch; there is no way to pin a build date. Stage 2 (`debian:trixie-slim`, needs glibc ≥ 2.29, which is why `mono` didn't work) runs as user `scp` (UID/GID 1000, build args `UID`/`GID`). Game files in `/scp` are root-owned (read-only for `scp`); only `/scp/ShaderTraces` (Unity shader preload) is writable.
 - **entrypoint.sh**: Validates `OWNER_STEAMID` (digits only), renders every file in `/server-config` (mounted read-only from `./server-config`) into `~/.config/SCP Secret Laboratory/config/7777/`, replacing `${OWNER_STEAMID}`. Then runs `LocalAdmin 7777 --acceptEULA --useDefault` (`--useDefault` skips the interactive first-run wizard, which is required for headless/Dockge use).
 - **server-config/**: The versioned source of truth for `config_gameplay.txt` and `config_remoteadmin.txt`. These are overwritten on every container start. Edit these files, not the ones under `config/`. Other runtime files (bans, whitelist, keys) live only in `./config`.
-- **Volumes**: `./config` maps to `/home/scp/.config` (runtime state, not committed). `./logs/localadmin` (console log per start) and `./logs/rounds` (one file per round) are nested mounts over the LocalAdmin and server log dirs. Host dirs must exist and be owned by UID 1000 before the first start, or Docker creates them as root and the server can't write.
+- **Volumes**: `./config` maps to `/home/scp/.config` (runtime state, not committed). Logs live there too: `config/SCP Secret Laboratory/LocalAdminLogs/7777` (console log per start) and `.../ServerLogs/7777` (one file per round). `./config` must exist and be owned by UID 1000 before the first start, or Docker creates it as root and the server can't write. Docker logs use the `local` driver (rotated).
 
 ## Gotchas
 

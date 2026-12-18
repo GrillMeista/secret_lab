@@ -1,23 +1,22 @@
 FROM steamcmd/steamcmd:debian AS builder
 
 ARG BETA=public-beta
-ARG BETA_PASSWORD=""
 
 WORKDIR /scp
 
-RUN steamcmd +force_install_dir /scp +login anonymous \
-    +app_update 996560 -beta "${BETA}" ${BETA_PASSWORD:+-betapassword "$BETA_PASSWORD"} validate +quit
+RUN steamcmd +force_install_dir /scp +login anonymous +app_update 996560 -beta "${BETA}" validate +quit
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libicu72 \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libicu76 \
     && rm -rf /var/lib/apt/lists/*
 
 ARG UID=1000
 ARG GID=1000
 RUN groupadd -g "$GID" scp && useradd -m -u "$UID" -g "$GID" scp
 
-COPY --from=builder --chown=scp:scp /scp /scp
+COPY --from=builder /scp /scp
+RUN install -d -o scp -g scp /scp/ShaderTraces
 
 WORKDIR /scp
 
